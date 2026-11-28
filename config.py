@@ -24,7 +24,7 @@ SCAN_TIMEOUT_SECONDS = 60
 
 UNIVERSE = {
     "price_min": 2,
-    "price_max": 20,
+    "price_max": 10,
     "avg_volume_min": 500_000,            # shares
     "avg_usd_volume_min": 5_000_000,      # dollars
     "market_cap_min_m": 100,              # millions
@@ -56,7 +56,7 @@ SCANNERS = {
     1002: {"name": "MOMENTUM_DOWN", "code": "TOP_PERC_LOSE",   "enabled": True,
            "filters": [("changePercBelow", "-3")]},
     1003: {"name": "HIGH_RVOL",     "code": "HOT_BY_VOLUME",   "enabled": True,
-           "filters": [("volumeVsAvgAbove", "1.5")]},   # use 2 during market hours
+           "filters": [("volumeVsAvgAbove", "2")]},   # use 2 during market hours
     1004: {"name": "GAP_UP",        "code": "HIGH_OPEN_GAP",   "enabled": True,
            "filters": [("openGapPercAbove", "3")]},
     1005: {"name": "GAP_DOWN",      "code": "LOW_OPEN_GAP",    "enabled": True,
@@ -124,3 +124,6 @@ if __name__ == "__main__":
         print(f"  {rid} [{state}] {s['name']:14} {s['code']:16} {s['filters']}")
     print(f"Quotes    : {QUOTES_CFG}")
     print(f"Weights   : {RANKING['weights']} (sum {sum(RANKING['weights'].values())})")
+
+    #    "market_data_type": 3,       # 1 = live, 3 = delayed. Use 1 once live data works
+    #    "filters": [("volumeVsAvgAbove", "2")]},   # use 2 during market hours
