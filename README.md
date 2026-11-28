@@ -389,11 +389,18 @@ python rank_candidates.py
 ```
 Output: `data\ranked.csv`. Open it in Excel, or read the console table.
  
-### When to run
-- **During US market hours** for meaningful results. The US market opens at 9:30 AM Eastern, so convert to your own time zone and check daylight-saving changes.
-- **15 to 30 minutes after the open** is a good time: volume is established and quotes are active.
-- Outside market hours the scans use the last session's data, quotes can be empty, and `GAP_DOWN` is often empty.
-- Half-day sessions (for example the day after Thanksgiving) make RVOL look low against full-day averages.
+### Suggested daily routine (US trading session)
+
+1. **Before the market opens:** Review news and identify possible premarket movers. This project is not a dedicated premarket scanner.
+2. **9:30–10:00 AM New York time:** Let the opening volatility develop and observe potential gaps and unusual activity.
+3. **10:00–11:00 AM New York time:** Suggested scanning window. Run `run_all.bat`, review the ranked candidates, and select a smaller watchlist.
+4. **During the remaining session:** Monitor selected candidates in TWS and look for actual price-action setups before considering a trade.
+5. **After the session:** Review scanner results, missed opportunities, false signals, and execution quality.
+
+Times above are New York local time. Convert them to Egypt time using the applicable US daylight-saving offset. These are suggested operating windows, not mandatory trading hours. Scanner results refresh roughly once per minute, while a complete pipeline run takes about 2–3 minutes, so each output is a snapshot rather than a continuously updated feed.
+
+Outside market hours, you can still use the project to test Python, inspect previous results, and validate the ranking logic. However, quotes may be empty and gap scanners may return no candidates. Half-day sessions (for example, the day after Thanksgiving) can also make RVOL look low against full-day averages.
+
 ### Before a live-data run
 In `config.py` set `QUOTES_CFG["market_data_type"] = 1` (live) and consider `HIGH_RVOL` at 2 and `RANKING["min_rvol"]` at 2.0.
  
